@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+<title>अंग्रेज़ी सीखें — Learn English</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0E9594">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-32.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="अंग्रेज़ी सीखें">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <button id="homeBtn" class="icon-btn" title="होम / Home" aria-label="Home">🏠</button>
+  <div class="topbar-title">अंग्रेज़ी सीखें</div>
+  <button id="installBtn" class="install-btn">⬇️ इंस्टॉल करें</button>
+  <div class="font-controls">
+    <button id="fontDown" class="icon-btn small" aria-label="छोटा अक्षर">A−</button>
+    <button id="fontUp" class="icon-btn small" aria-label="बड़ा अक्षर">A+</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ===== HOME SCREEN ===== -->
+  <section id="screen-home" class="screen active">
+    <div class="welcome">
+      <h1>नमस्ते!</h1>
+      <p class="subtitle">जल्दी नहीं है — अपनी गति से सीखें।</p>
+    </div>
+
+    <div class="mascot-row">
+      <img class="mascot-avatar" src="icons/mascot.png" alt="मोती हाथी">
+      <div class="speech-bubble" id="mascotMessage">आइए, आज थोड़ी अंग्रेज़ी सीखते हैं!</div>
+    </div>
+
+    <div class="module-grid" id="moduleGrid"></div>
+
+    <p class="footer-note">हर पाठ में शब्द सुनने के लिए 🔊 बटन दबाएँ।</p>
+  </section>
+
+  <!-- ===== LESSON SCREEN (card viewer) ===== -->
+  <section id="screen-lesson" class="screen">
+    <div class="lesson-header">
+      <button id="backToHome" class="text-btn">← होम</button>
+      <div class="progress-text" id="progressText">1 / 10</div>
+    </div>
+
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+
+    <div class="card" id="lessonCard">
+      <div class="card-emoji" id="cardEmoji">🍎</div>
+      <div class="card-english" id="cardEnglish">Apple</div>
+      <div class="card-hindi-pron" id="cardHindiPron"></div>
+      <div class="card-hindi-meaning" id="cardHindiMeaning">सेब</div>
+      <button id="listenBtn" class="listen-btn">🔊 सुनें</button>
+    </div>
+
+    <div class="nav-row">
+      <button id="prevBtn" class="nav-btn" aria-label="पिछला">← पिछला</button>
+      <button id="nextBtn" class="nav-btn primary" aria-label="अगला">अगला →</button>
+    </div>
+  </section>
+
+  <!-- ===== COMPLETE SCREEN ===== -->
+  <section id="screen-complete" class="screen">
+    <div class="complete-box">
+      <img class="complete-emoji" src="icons/mascot.png" alt="मोती हाथी">
+      <h2>बहुत बढ़िया!</h2>
+      <p id="completeModuleName">आपने यह पाठ पूरा कर लिया।</p>
+      <button id="completeHomeBtn" class="nav-btn primary">होम पर जाएँ</button>
+      <button id="completeReplayBtn" class="text-btn">दोबारा देखें</button>
+    </div>
+  </section>
+
+</main>
+
+<canvas id="confettiCanvas"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
