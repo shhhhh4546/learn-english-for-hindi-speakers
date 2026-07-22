@@ -1,4 +1,4 @@
-const CACHE_NAME = "learn-english-v4";
+const CACHE_NAME = "learn-english-v7";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -33,7 +33,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
       const network = fetch(event.request)
         .then((response) => {
           if (response && response.ok) {

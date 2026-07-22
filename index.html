@@ -20,7 +20,7 @@
 <header class="topbar">
   <button id="homeBtn" class="icon-btn" title="होम / Home" aria-label="Home">🏠</button>
   <div class="topbar-title">अंग्रेज़ी सीखें</div>
-  <button id="installBtn" class="install-btn">⬇️ इंस्टॉल करें</button>
+  <button id="installBtn" class="install-btn">इंस्टॉल करें</button>
   <div class="font-controls">
     <button id="fontDown" class="icon-btn small" aria-label="छोटा अक्षर">A−</button>
     <button id="fontUp" class="icon-btn small" aria-label="बड़ा अक्षर">A+</button>
@@ -34,6 +34,11 @@
     <div class="welcome">
       <h1>नमस्ते!</h1>
       <p class="subtitle">जल्दी नहीं है — अपनी गति से सीखें।</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-chip">🔥 <span id="streakCount">0</span> दिन</div>
+      <div class="stat-chip">⭐ <span id="xpCount">0</span> XP</div>
     </div>
 
     <div class="mascot-row">
@@ -60,7 +65,6 @@
     <div class="card" id="lessonCard">
       <div class="card-emoji" id="cardEmoji">🍎</div>
       <div class="card-english" id="cardEnglish">Apple</div>
-      <div class="card-hindi-pron" id="cardHindiPron"></div>
       <div class="card-hindi-meaning" id="cardHindiMeaning">सेब</div>
       <button id="listenBtn" class="listen-btn">🔊 सुनें</button>
     </div>
@@ -77,8 +81,42 @@
       <img class="complete-emoji" src="icons/mascot.png" alt="मोती हाथी">
       <h2>बहुत बढ़िया!</h2>
       <p id="completeModuleName">आपने यह पाठ पूरा कर लिया।</p>
+      <p class="xp-earned" id="completeXPEarned"></p>
       <button id="completeHomeBtn" class="nav-btn primary">होम पर जाएँ</button>
+      <button id="completeQuizBtn" class="nav-btn quiz">🎯 क्विज़ खेलें</button>
       <button id="completeReplayBtn" class="text-btn">दोबारा देखें</button>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ SCREEN ===== -->
+  <section id="screen-quiz" class="screen">
+    <div class="lesson-header">
+      <button id="quizExitBtn" class="text-btn">← बाहर जाएँ</button>
+      <div class="progress-text" id="quizProgressText">1 / 8</div>
+    </div>
+
+    <div class="hearts-row" id="heartsRow"></div>
+
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="quizProgressFill"></div>
+    </div>
+
+    <div class="card quiz-card" id="quizCard">
+      <div class="card-emoji" id="quizEmoji">🍎</div>
+      <div class="quiz-prompt" id="quizPrompt">सेब</div>
+      <div class="quiz-instruction">सही अंग्रेज़ी शब्द चुनें</div>
+      <div class="quiz-options" id="quizOptions"></div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ RESULT SCREEN ===== -->
+  <section id="screen-quiz-result" class="screen">
+    <div class="complete-box">
+      <img class="complete-emoji" src="icons/mascot.png" alt="मोती हाथी">
+      <h2 id="quizResultHeading">बहुत बढ़िया!</h2>
+      <p id="quizResultText"></p>
+      <button id="quizRetryBtn" class="nav-btn primary">फिर से खेलें</button>
+      <button id="quizResultHomeBtn" class="text-btn">होम पर जाएँ</button>
     </div>
   </section>
 

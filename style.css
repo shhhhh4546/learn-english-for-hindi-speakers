@@ -184,6 +184,26 @@ main {
   text-align: center;
 }
 
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stat-chip {
+  background: var(--color-surface);
+  border: 2px solid var(--color-highlight);
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-size: calc(15px * var(--font-scale));
+  font-weight: 800;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .module-grid {
   display: flex;
   flex-direction: column;
@@ -325,12 +345,6 @@ main {
   word-break: break-word;
 }
 
-.card-hindi-pron {
-  font-size: calc(19px * var(--font-scale));
-  color: var(--color-text-soft);
-  min-height: 1.2em;
-}
-
 .card-hindi-meaning {
   font-size: calc(26px * var(--font-scale));
   color: var(--color-hindi);
@@ -436,6 +450,84 @@ main {
 .complete-box .text-btn {
   display: block;
   margin: 0 auto;
+}
+
+.xp-earned {
+  color: var(--mod-6-dark) !important;
+  font-size: calc(18px * var(--font-scale)) !important;
+  font-weight: 800 !important;
+}
+
+.xp-earned:empty {
+  display: none;
+}
+
+.nav-btn.quiz {
+  background: var(--mod-6);
+  color: #4A3800;
+  border-bottom: 5px solid var(--mod-6-dark);
+}
+
+/* ===== Quiz mode ===== */
+.hearts-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: calc(24px * var(--font-scale));
+  margin-bottom: 14px;
+}
+
+.quiz-prompt {
+  font-size: calc(30px * var(--font-scale));
+  font-weight: 800;
+  color: var(--color-hindi);
+  margin-bottom: 2px;
+}
+
+.quiz-instruction {
+  font-size: calc(14px * var(--font-scale));
+  color: var(--color-text-soft);
+  margin-bottom: 16px;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.quiz-option {
+  background: var(--color-bg);
+  border: 3px solid var(--color-highlight);
+  border-radius: 16px;
+  padding: 16px 8px;
+  font-size: calc(16px * var(--font-scale));
+  font-weight: 700;
+  color: var(--color-text);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.05s ease;
+}
+
+.quiz-option:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option.correct {
+  background: var(--color-success-bg);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.quiz-option.wrong {
+  background: var(--mod-7-tint);
+  border-color: var(--mod-7);
+  color: var(--mod-7-dark);
 }
 
 /* ===== Confetti canvas ===== */
