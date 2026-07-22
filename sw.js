@@ -1,4 +1,4 @@
-const CACHE_NAME = "learn-english-v7";
+const CACHE_NAME = "learn-english-v8";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

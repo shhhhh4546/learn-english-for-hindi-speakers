@@ -1,215 +1,179 @@
 // =====================================================================
 // CONTENT DATA
-// Each card: english text, hindiMeaning (translation), emoji (visual aid),
-// and speak (what gets read aloud by the browser). Pronunciation is taught
-// through real audio, not a Hindi-phonetic spelling of the English word —
-// that habit teaches an approximation instead of the actual English sound.
+// Each card: english text, translit (how to SAY the English word, written
+// in Devanagari), meaning (what it means in Hindi — pure Hindi, never
+// mixed with English), and emoji (visual aid, optional). translit and
+// meaning are different things and must never be merged into one field.
+// Real audio (via the english field) remains the primary pronunciation
+// source; translit is a reading-support aid alongside it, not instead of it.
 // =====================================================================
 
 const MODULES = [
   {
-    id: "alphabet",
+    id: "m0-script",
     emoji: "🔤",
-    titleHi: "अंग्रेज़ी वर्णमाला",
-    titleEn: "The Alphabet",
+    titleHi: "अंग्रेज़ी के अक्षर",
+    subtitleHi: "पहले अक्षर पहचानें",
+    introHi: "अंग्रेज़ी में 26 अक्षर होते हैं। हर अक्षर का एक नाम है। नीचे हर अक्षर के साथ लिखा है कि उसे कैसे बोलते हैं।",
     cards: [
-      { english: "A", hindiMeaning: "Apple — सेब", emoji: "🍎", speak: "A, Apple" },
-      { english: "B", hindiMeaning: "Ball — गेंद", emoji: "⚽", speak: "B, Ball" },
-      { english: "C", hindiMeaning: "Cat — बिल्ली", emoji: "🐱", speak: "C, Cat" },
-      { english: "D", hindiMeaning: "Dog — कुत्ता", emoji: "🐶", speak: "D, Dog" },
-      { english: "E", hindiMeaning: "Elephant — हाथी", emoji: "🐘", speak: "E, Elephant" },
-      { english: "F", hindiMeaning: "Fish — मछली", emoji: "🐟", speak: "F, Fish" },
-      { english: "G", hindiMeaning: "Goat — बकरी", emoji: "🐐", speak: "G, Goat" },
-      { english: "H", hindiMeaning: "Hat — टोपी", emoji: "🎩", speak: "H, Hat" },
-      { english: "I", hindiMeaning: "Ice cream — आइसक्रीम", emoji: "🍦", speak: "I, Ice cream" },
-      { english: "J", hindiMeaning: "Jug — जग", emoji: "🏺", speak: "J, Jug" },
-      { english: "K", hindiMeaning: "Kite — पतंग", emoji: "🪁", speak: "K, Kite" },
-      { english: "L", hindiMeaning: "Lion — शेर", emoji: "🦁", speak: "L, Lion" },
-      { english: "M", hindiMeaning: "Mango — आम", emoji: "🥭", speak: "M, Mango" },
-      { english: "N", hindiMeaning: "Nose — नाक", emoji: "👃", speak: "N, Nose" },
-      { english: "O", hindiMeaning: "Orange — संतरा", emoji: "🍊", speak: "O, Orange" },
-      { english: "P", hindiMeaning: "Pen — कलम", emoji: "🖊️", speak: "P, Pen" },
-      { english: "Q", hindiMeaning: "Queen — रानी", emoji: "👑", speak: "Q, Queen" },
-      { english: "R", hindiMeaning: "Rat — चूहा", emoji: "🐀", speak: "R, Rat" },
-      { english: "S", hindiMeaning: "Sun — सूरज", emoji: "☀️", speak: "S, Sun" },
-      { english: "T", hindiMeaning: "Tree — पेड़", emoji: "🌳", speak: "T, Tree" },
-      { english: "U", hindiMeaning: "Umbrella — छाता", emoji: "☂️", speak: "U, Umbrella" },
-      { english: "V", hindiMeaning: "Van — वैन", emoji: "🚐", speak: "V, Van" },
-      { english: "W", hindiMeaning: "Watch — घड़ी", emoji: "⌚", speak: "W, Watch" },
-      { english: "X", hindiMeaning: "X-ray — एक्स-रे", emoji: "🩻", speak: "X, X-ray" },
-      { english: "Y", hindiMeaning: "Yak — याक", emoji: "🐂", speak: "Y, Yak" },
-      { english: "Z", hindiMeaning: "Zebra — ज़ेबरा", emoji: "🦓", speak: "Z, Zebra" },
+      { english: "A", translit: "ए", meaning: "पहला अक्षर", emoji: "" },
+      { english: "B", translit: "बी", meaning: "दूसरा अक्षर", emoji: "" },
+      { english: "C", translit: "सी", meaning: "तीसरा अक्षर", emoji: "" },
+      { english: "D", translit: "डी", meaning: "चौथा अक्षर", emoji: "" },
+      { english: "E", translit: "ई", meaning: "पाँचवाँ अक्षर", emoji: "" },
+      { english: "F", translit: "एफ़", meaning: "छठा अक्षर", emoji: "" },
+      { english: "G", translit: "जी", meaning: "सातवाँ अक्षर", emoji: "" },
+      { english: "H", translit: "एच", meaning: "आठवाँ अक्षर", emoji: "" },
+      { english: "I", translit: "आई", meaning: "नौवाँ अक्षर", emoji: "" },
+      { english: "J", translit: "जे", meaning: "दसवाँ अक्षर", emoji: "" },
+      { english: "K", translit: "के", meaning: "ग्यारहवाँ अक्षर", emoji: "" },
+      { english: "L", translit: "एल", meaning: "बारहवाँ अक्षर", emoji: "" },
+      { english: "M", translit: "एम", meaning: "तेरहवाँ अक्षर", emoji: "" },
+      { english: "N", translit: "एन", meaning: "चौदहवाँ अक्षर", emoji: "" },
+      { english: "O", translit: "ओ", meaning: "पंद्रहवाँ अक्षर", emoji: "" },
+      { english: "P", translit: "पी", meaning: "सोलहवाँ अक्षर", emoji: "" },
+      { english: "Q", translit: "क्यू", meaning: "सत्रहवाँ अक्षर", emoji: "" },
+      { english: "R", translit: "आर", meaning: "अठारहवाँ अक्षर", emoji: "" },
+      { english: "S", translit: "एस", meaning: "उन्नीसवाँ अक्षर", emoji: "" },
+      { english: "T", translit: "टी", meaning: "बीसवाँ अक्षर", emoji: "" },
+      { english: "U", translit: "यू", meaning: "इक्कीसवाँ अक्षर", emoji: "" },
+      { english: "V", translit: "वी", meaning: "बाईसवाँ अक्षर", emoji: "" },
+      { english: "W", translit: "डब्ल्यू", meaning: "तेईसवाँ अक्षर", emoji: "" },
+      { english: "X", translit: "एक्स", meaning: "चौबीसवाँ अक्षर", emoji: "" },
+      { english: "Y", translit: "वाय", meaning: "पच्चीसवाँ अक्षर", emoji: "" },
+      { english: "Z", translit: "ज़ेड", meaning: "छब्बीसवाँ अक्षर", emoji: "" },
     ],
   },
   {
-    id: "greetings",
-    emoji: "🙏",
-    titleHi: "अभिवादन",
-    titleEn: "Greetings",
+    id: "m1-screen",
+    emoji: "📱",
+    titleHi: "फ़ोन पर दिखने वाले शब्द",
+    subtitleHi: "जो आप रोज़ स्क्रीन पर देखते हैं",
+    introHi: "ये वो शब्द हैं जो आपके फ़ोन में बार-बार आते हैं। इन्हें पहचान लेंगे तो फ़ोन ख़ुद चला पाएँगे।",
     cards: [
-      { english: "Hello", hindiMeaning: "नमस्ते", emoji: "👋", speak: "Hello" },
-      { english: "Good morning", hindiMeaning: "सुप्रभात", emoji: "🌅", speak: "Good morning" },
-      { english: "Good night", hindiMeaning: "शुभ रात्रि", emoji: "🌙", speak: "Good night" },
-      { english: "How are you?", hindiMeaning: "आप कैसे हैं?", emoji: "🙂", speak: "How are you?" },
-      { english: "I am fine", hindiMeaning: "मैं ठीक हूँ", emoji: "👍", speak: "I am fine" },
-      { english: "Please", hindiMeaning: "कृपया", emoji: "🤲", speak: "Please" },
-      { english: "Thank you", hindiMeaning: "धन्यवाद", emoji: "🙏", speak: "Thank you" },
-      { english: "Sorry", hindiMeaning: "माफ़ कीजिए", emoji: "😔", speak: "Sorry" },
-      { english: "Yes", hindiMeaning: "हाँ", emoji: "✅", speak: "Yes" },
-      { english: "No", hindiMeaning: "नहीं", emoji: "❌", speak: "No" },
-      { english: "What is your name?", hindiMeaning: "आपका नाम क्या है?", emoji: "❓", speak: "What is your name?" },
-      { english: "Goodbye", hindiMeaning: "अलविदा", emoji: "🚶", speak: "Goodbye" },
+      { english: "OK", translit: "ओके", meaning: "ठीक है", emoji: "✔️" },
+      { english: "Cancel", translit: "कैंसिल", meaning: "रद्द करें", emoji: "❌" },
+      { english: "Yes", translit: "यस", meaning: "हाँ", emoji: "👍" },
+      { english: "No", translit: "नो", meaning: "नहीं", emoji: "👎" },
+      { english: "Next", translit: "नेक्स्ट", meaning: "आगे", emoji: "➡️" },
+      { english: "Back", translit: "बैक", meaning: "पीछे", emoji: "⬅️" },
+      { english: "Open", translit: "ओपन", meaning: "खोलें", emoji: "🔓" },
+      { english: "Close", translit: "क्लोज़", meaning: "बंद करें", emoji: "🔒" },
+      { english: "Send", translit: "सेंड", meaning: "भेजें", emoji: "📤" },
+      { english: "Search", translit: "सर्च", meaning: "खोजें", emoji: "🔍" },
+      { english: "Save", translit: "सेव", meaning: "सहेजें", emoji: "💾" },
+      { english: "Delete", translit: "डिलीट", meaning: "मिटाएँ", emoji: "🗑️" },
+      { english: "Share", translit: "शेयर", meaning: "साझा करें", emoji: "📤" },
+      { english: "Download", translit: "डाउनलोड", meaning: "फ़ोन में उतारें", emoji: "⬇️" },
+      { english: "Settings", translit: "सेटिंग्स", meaning: "व्यवस्था", emoji: "⚙️" },
+      { english: "Home", translit: "होम", meaning: "मुख्य पन्ना", emoji: "🏠" },
+      { english: "Menu", translit: "मेन्यू", meaning: "सूची", emoji: "☰" },
+      { english: "Call", translit: "कॉल", meaning: "फ़ोन करें", emoji: "📞" },
+      { english: "Message", translit: "मैसेज", meaning: "संदेश", emoji: "💬" },
+      { english: "Photo", translit: "फ़ोटो", meaning: "तस्वीर", emoji: "🖼️" },
+      { english: "Camera", translit: "कैमरा", meaning: "कैमरा", emoji: "📷" },
+      { english: "Password", translit: "पासवर्ड", meaning: "गुप्त शब्द", emoji: "🔑" },
+      { english: "Continue", translit: "कंटिन्यू", meaning: "जारी रखें", emoji: "▶️" },
+      { english: "Update", translit: "अपडेट", meaning: "नया करें", emoji: "🔄" },
+      { english: "Battery", translit: "बैटरी", meaning: "बैटरी", emoji: "🔋" },
+      { english: "Name", translit: "नेम", meaning: "नाम", emoji: "📛" },
     ],
   },
   {
-    id: "numbers",
-    emoji: "🔢",
-    titleHi: "गिनती",
-    titleEn: "Numbers",
+    id: "m2-numbers-money",
+    emoji: "💰",
+    titleHi: "गिनती और पैसा",
+    subtitleHi: "दाम, गिनती, लेन-देन",
+    introHi: "गिनती के शब्द सबसे ज़्यादा काम आते हैं — दुकान पर, बस में, अस्पताल में।",
     cards: [
-      { english: "One", hindiMeaning: "१ — एक", emoji: "1️⃣", speak: "One" },
-      { english: "Two", hindiMeaning: "२ — दो", emoji: "2️⃣", speak: "Two" },
-      { english: "Three", hindiMeaning: "३ — तीन", emoji: "3️⃣", speak: "Three" },
-      { english: "Four", hindiMeaning: "४ — चार", emoji: "4️⃣", speak: "Four" },
-      { english: "Five", hindiMeaning: "५ — पांच", emoji: "5️⃣", speak: "Five" },
-      { english: "Six", hindiMeaning: "६ — छह", emoji: "6️⃣", speak: "Six" },
-      { english: "Seven", hindiMeaning: "७ — सात", emoji: "7️⃣", speak: "Seven" },
-      { english: "Eight", hindiMeaning: "८ — आठ", emoji: "8️⃣", speak: "Eight" },
-      { english: "Nine", hindiMeaning: "९ — नौ", emoji: "9️⃣", speak: "Nine" },
-      { english: "Ten", hindiMeaning: "१० — दस", emoji: "🔟", speak: "Ten" },
-      { english: "Eleven", hindiMeaning: "११ — ग्यारह", emoji: "🔢", speak: "Eleven" },
-      { english: "Twelve", hindiMeaning: "१२ — बारह", emoji: "🔢", speak: "Twelve" },
-      { english: "Thirteen", hindiMeaning: "१३ — तेरह", emoji: "🔢", speak: "Thirteen" },
-      { english: "Fourteen", hindiMeaning: "१४ — चौदह", emoji: "🔢", speak: "Fourteen" },
-      { english: "Fifteen", hindiMeaning: "१५ — पंद्रह", emoji: "🔢", speak: "Fifteen" },
-      { english: "Sixteen", hindiMeaning: "१६ — सोलह", emoji: "🔢", speak: "Sixteen" },
-      { english: "Seventeen", hindiMeaning: "१७ — सत्रह", emoji: "🔢", speak: "Seventeen" },
-      { english: "Eighteen", hindiMeaning: "१८ — अठारह", emoji: "🔢", speak: "Eighteen" },
-      { english: "Nineteen", hindiMeaning: "१९ — उन्नीस", emoji: "🔢", speak: "Nineteen" },
-      { english: "Twenty", hindiMeaning: "२० — बीस", emoji: "🔢", speak: "Twenty" },
+      { english: "One", translit: "वन", meaning: "एक", emoji: "1️⃣" },
+      { english: "Two", translit: "टू", meaning: "दो", emoji: "2️⃣" },
+      { english: "Three", translit: "थ्री", meaning: "तीन", emoji: "3️⃣" },
+      { english: "Four", translit: "फ़ोर", meaning: "चार", emoji: "4️⃣" },
+      { english: "Five", translit: "फ़ाइव", meaning: "पाँच", emoji: "5️⃣" },
+      { english: "Six", translit: "सिक्स", meaning: "छह", emoji: "6️⃣" },
+      { english: "Seven", translit: "सेवन", meaning: "सात", emoji: "7️⃣" },
+      { english: "Eight", translit: "एट", meaning: "आठ", emoji: "8️⃣" },
+      { english: "Nine", translit: "नाइन", meaning: "नौ", emoji: "9️⃣" },
+      { english: "Ten", translit: "टेन", meaning: "दस", emoji: "🔟" },
+      { english: "Hundred", translit: "हंड्रेड", meaning: "सौ", emoji: "💯" },
+      { english: "Thousand", translit: "थाउज़ेंड", meaning: "हज़ार", emoji: "" },
+      { english: "Money", translit: "मनी", meaning: "पैसा", emoji: "💵" },
+      { english: "Rupees", translit: "रुपीज़", meaning: "रुपये", emoji: "💰" },
+      { english: "Price", translit: "प्राइस", meaning: "दाम", emoji: "🏷️" },
+      { english: "Free", translit: "फ़्री", meaning: "मुफ़्त", emoji: "🎁" },
+      { english: "Total", translit: "टोटल", meaning: "कुल", emoji: "🧮" },
+      { english: "Pay", translit: "पे", meaning: "भुगतान करें", emoji: "💳" },
     ],
   },
   {
-    id: "days",
-    emoji: "📅",
-    titleHi: "सप्ताह के दिन",
-    titleEn: "Days of the Week",
+    id: "m3-health",
+    emoji: "🏥",
+    titleHi: "सेहत और दवाई",
+    subtitleHi: "अस्पताल और दवा की दुकान पर",
+    introHi: "दवा के पत्ते और अस्पताल के बोर्ड अक्सर अंग्रेज़ी में होते हैं। ये शब्द पहचानना ज़रूरी है।",
     cards: [
-      { english: "Monday", hindiMeaning: "सोमवार", emoji: "📅", speak: "Monday" },
-      { english: "Tuesday", hindiMeaning: "मंगलवार", emoji: "📅", speak: "Tuesday" },
-      { english: "Wednesday", hindiMeaning: "बुधवार", emoji: "📅", speak: "Wednesday" },
-      { english: "Thursday", hindiMeaning: "गुरुवार", emoji: "📅", speak: "Thursday" },
-      { english: "Friday", hindiMeaning: "शुक्रवार", emoji: "📅", speak: "Friday" },
-      { english: "Saturday", hindiMeaning: "शनिवार", emoji: "📅", speak: "Saturday" },
-      { english: "Sunday", hindiMeaning: "रविवार", emoji: "📅", speak: "Sunday" },
+      { english: "Doctor", translit: "डॉक्टर", meaning: "डॉक्टर", emoji: "👨‍⚕️" },
+      { english: "Hospital", translit: "हॉस्पिटल", meaning: "अस्पताल", emoji: "🏥" },
+      { english: "Medicine", translit: "मेडिसिन", meaning: "दवा", emoji: "💊" },
+      { english: "Tablet", translit: "टैबलेट", meaning: "गोली", emoji: "💊" },
+      { english: "Pain", translit: "पेन", meaning: "दर्द", emoji: "🩹" },
+      { english: "Fever", translit: "फ़ीवर", meaning: "बुख़ार", emoji: "🌡️" },
+      { english: "Water", translit: "वॉटर", meaning: "पानी", emoji: "💧" },
+      { english: "Food", translit: "फ़ूड", meaning: "खाना", emoji: "🍛" },
+      { english: "Morning", translit: "मॉर्निंग", meaning: "सुबह", emoji: "🌅" },
+      { english: "Night", translit: "नाइट", meaning: "रात", emoji: "🌙" },
+      { english: "Daily", translit: "डेली", meaning: "रोज़", emoji: "📅" },
+      { english: "Blood pressure", translit: "ब्लड प्रेशर", meaning: "ब्लड प्रेशर", emoji: "🩺" },
+      { english: "Sugar", translit: "शुगर", meaning: "शुगर / चीनी", emoji: "🍬" },
+      { english: "Report", translit: "रिपोर्ट", meaning: "जाँच का काग़ज़", emoji: "📄" },
+    ],
+  },
+];
+
+// Modules planned but not yet built — shown on the home screen as a
+// gentle "coming soon" note so the roadmap is visible without dead links.
+const PLANNED_MODULES = [
+  { id: "m4-travel", titleHi: "आना-जाना" },
+  { id: "m5-documents", titleHi: "काग़ज़ात और फ़ॉर्म" },
+  { id: "m6-greetings", titleHi: "बातचीत की शुरुआत" },
+  { id: "m7-work", titleHi: "काम और दुकान" },
+];
+
+// Short lessons on why English spelling and sound don't match — each has
+// either single-word examples (with a note on what's tricky) or minimal
+// pairs (two words that contrast the sound being taught).
+const PRONUNCIATION_NOTES = [
+  {
+    id: "spelling-is-not-sound",
+    emoji: "🔤",
+    titleHi: "अंग्रेज़ी जैसी लिखी जाती है, वैसी बोली नहीं जाती",
+    bodyHi: "हिंदी में जो लिखा है वही बोला जाता है। अंग्रेज़ी में ऐसा नहीं है। इसलिए हर शब्द के साथ उसका उच्चारण अलग से दिया गया है। इसे याद करना पड़ता है, समझना नहीं।",
+    examples: [
+      { english: "know", translit: "नो", note: "K चुप है" },
+      { english: "hour", translit: "आवर", note: "H चुप है" },
+      { english: "write", translit: "राइट", note: "W चुप है" },
     ],
   },
   {
-    id: "family",
-    emoji: "👨‍👩‍👧",
-    titleHi: "परिवार",
-    titleEn: "Family",
-    cards: [
-      { english: "Mother", hindiMeaning: "माँ", emoji: "👩", speak: "Mother" },
-      { english: "Father", hindiMeaning: "पिताजी", emoji: "👨", speak: "Father" },
-      { english: "Sister", hindiMeaning: "बहन", emoji: "👧", speak: "Sister" },
-      { english: "Brother", hindiMeaning: "भाई", emoji: "👦", speak: "Brother" },
-      { english: "Son", hindiMeaning: "बेटा", emoji: "👶", speak: "Son" },
-      { english: "Daughter", hindiMeaning: "बेटी", emoji: "👧", speak: "Daughter" },
-      { english: "Grandmother", hindiMeaning: "दादी / नानी", emoji: "👵", speak: "Grandmother" },
-      { english: "Grandfather", hindiMeaning: "दादा / नाना", emoji: "👴", speak: "Grandfather" },
-      { english: "Friend", hindiMeaning: "दोस्त", emoji: "🤝", speak: "Friend" },
+    id: "v-vs-w",
+    emoji: "👄",
+    titleHi: "V और W का फ़र्क़",
+    bodyHi: "हिंदी में दोनों के लिए 'व' है, पर अंग्रेज़ी में ये अलग आवाज़ें हैं। V में ऊपर के दाँत नीचे के होंठ को छूते हैं। W में होंठ गोल होते हैं, दाँत नहीं लगते।",
+    pairs: [
+      ["vet", "wet"],
+      ["vine", "wine"],
+      ["very", "worry"],
     ],
   },
   {
-    id: "everyday",
-    emoji: "🏠",
-    titleHi: "रोज़मर्रा के शब्द",
-    titleEn: "Everyday Words",
-    cards: [
-      { english: "Water", hindiMeaning: "पानी", emoji: "💧", speak: "Water" },
-      { english: "Food", hindiMeaning: "खाना", emoji: "🍛", speak: "Food" },
-      { english: "House", hindiMeaning: "घर", emoji: "🏠", speak: "House" },
-      { english: "Money", hindiMeaning: "पैसा", emoji: "💰", speak: "Money" },
-      { english: "Time", hindiMeaning: "समय", emoji: "⏰", speak: "Time" },
-      { english: "Phone", hindiMeaning: "फ़ोन", emoji: "📱", speak: "Phone" },
-      { english: "Book", hindiMeaning: "किताब", emoji: "📖", speak: "Book" },
-      { english: "Market", hindiMeaning: "बाज़ार", emoji: "🛒", speak: "Market" },
-      { english: "School", hindiMeaning: "स्कूल", emoji: "🏫", speak: "School" },
-      { english: "Hospital", hindiMeaning: "अस्पताल", emoji: "🏥", speak: "Hospital" },
-    ],
-  },
-  {
-    id: "colors-objects", emoji: "🎨", titleHi: "रंग और घर का सामान", titleEn: "Colors & Household Objects",
-    cards: [
-      { english: "Red", hindiMeaning: "लाल", emoji: "🔴", speak: "Red" },
-      { english: "Blue", hindiMeaning: "नीला", emoji: "🔵", speak: "Blue" },
-      { english: "Green", hindiMeaning: "हरा", emoji: "🟢", speak: "Green" },
-      { english: "Yellow", hindiMeaning: "पीला", emoji: "🟡", speak: "Yellow" },
-      { english: "Black", hindiMeaning: "काला", emoji: "⚫", speak: "Black" },
-      { english: "White", hindiMeaning: "सफ़ेद", emoji: "⚪", speak: "White" },
-      { english: "Pink", hindiMeaning: "गुलाबी", emoji: "🩷", speak: "Pink" },
-      { english: "Orange", hindiMeaning: "नारंगी", emoji: "🟠", speak: "Orange" },
-      { english: "Purple", hindiMeaning: "बैंगनी", emoji: "🟣", speak: "Purple" },
-      { english: "Brown", hindiMeaning: "भूरा", emoji: "🟤", speak: "Brown" },
-      { english: "Chair", hindiMeaning: "कुर्सी", emoji: "🪑", speak: "Chair" },
-      { english: "Table", hindiMeaning: "मेज़", emoji: "🍽️", speak: "Table" },
-      { english: "Door", hindiMeaning: "दरवाज़ा", emoji: "🚪", speak: "Door" },
-      { english: "Bed", hindiMeaning: "बिस्तर", emoji: "🛏️", speak: "Bed" },
-      { english: "Plate", hindiMeaning: "थाली", emoji: "🥣", speak: "Plate" },
-      { english: "Glass", hindiMeaning: "गिलास", emoji: "🥛", speak: "Glass" },
-      { english: "Spoon", hindiMeaning: "चम्मच", emoji: "🥄", speak: "Spoon" },
-      { english: "Window", hindiMeaning: "खिड़की", emoji: "🪟", speak: "Window" },
-      { english: "Key", hindiMeaning: "चाबी", emoji: "🔑", speak: "Key" },
-    ],
-  },
-  {
-    id: "pronouns", emoji: "🙋", titleHi: "सर्वनाम और \"होना\"", titleEn: "Pronouns & \"To Be\"",
-    cards: [
-      { english: "I", hindiMeaning: "मैं", emoji: "🙋‍♀️", speak: "I" },
-      { english: "You", hindiMeaning: "तुम / आप", emoji: "👉", speak: "You" },
-      { english: "He", hindiMeaning: "वह (पुरुष)", emoji: "👨", speak: "He" },
-      { english: "She", hindiMeaning: "वह (स्त्री)", emoji: "👩", speak: "She" },
-      { english: "We", hindiMeaning: "हम", emoji: "👨‍👩‍👧", speak: "We" },
-      { english: "They", hindiMeaning: "वे", emoji: "👥", speak: "They" },
-      { english: "I am", hindiMeaning: "मैं हूँ", emoji: "🙋‍♀️", speak: "I am" },
-      { english: "You are", hindiMeaning: "आप हैं", emoji: "👉", speak: "You are" },
-      { english: "He is", hindiMeaning: "वह है (पुरुष)", emoji: "👨", speak: "He is" },
-      { english: "She is", hindiMeaning: "वह है (स्त्री)", emoji: "👩", speak: "She is" },
-      { english: "This is", hindiMeaning: "यह है", emoji: "👇", speak: "This is" },
-      { english: "That is", hindiMeaning: "वह है (दूर की वस्तु)", emoji: "👆", speak: "That is" },
-    ],
-  },
-  {
-    id: "questions", emoji: "❓", titleHi: "प्रश्न शब्द", titleEn: "Question Words",
-    cards: [
-      { english: "What", hindiMeaning: "क्या", emoji: "❓", speak: "What" },
-      { english: "Where", hindiMeaning: "कहाँ", emoji: "📍", speak: "Where" },
-      { english: "Who", hindiMeaning: "कौन", emoji: "🙋", speak: "Who" },
-      { english: "How", hindiMeaning: "कैसे", emoji: "🤔", speak: "How" },
-      { english: "When", hindiMeaning: "कब", emoji: "⏰", speak: "When" },
-      { english: "Why", hindiMeaning: "क्यों", emoji: "❔", speak: "Why" },
-      { english: "How much", hindiMeaning: "कितना", emoji: "💰", speak: "How much" },
-      { english: "What is this?", hindiMeaning: "यह क्या है?", emoji: "🧐", speak: "What is this?" },
-      { english: "Where are you going?", hindiMeaning: "आप कहाँ जा रहे हैं?", emoji: "🚶", speak: "Where are you going?" },
-    ],
-  },
-  {
-    id: "body-health", emoji: "🩺", titleHi: "शरीर के अंग और स्वास्थ्य", titleEn: "Body & Health",
-    cards: [
-      { english: "Head", hindiMeaning: "सिर", emoji: "🗣️", speak: "Head" },
-      { english: "Eye", hindiMeaning: "आँख", emoji: "👁️", speak: "Eye" },
-      { english: "Ear", hindiMeaning: "कान", emoji: "👂", speak: "Ear" },
-      { english: "Hand", hindiMeaning: "हाथ", emoji: "✋", speak: "Hand" },
-      { english: "Leg", hindiMeaning: "पैर", emoji: "🦶", speak: "Leg" },
-      { english: "Stomach", hindiMeaning: "पेट", emoji: "🫃", speak: "Stomach" },
-      { english: "Tooth", hindiMeaning: "दांत", emoji: "🦷", speak: "Tooth" },
-      { english: "Hair", hindiMeaning: "बाल", emoji: "💇", speak: "Hair" },
-      { english: "Fever", hindiMeaning: "बुखार", emoji: "🤒", speak: "Fever" },
-      { english: "Pain", hindiMeaning: "दर्द", emoji: "😖", speak: "Pain" },
-      { english: "Sick", hindiMeaning: "बीमार", emoji: "🤢", speak: "Sick" },
-      { english: "Doctor", hindiMeaning: "डॉक्टर", emoji: "🧑‍⚕️", speak: "Doctor" },
-      { english: "Medicine", hindiMeaning: "दवा", emoji: "💊", speak: "Medicine" },
+    id: "th-sound",
+    emoji: "👅",
+    titleHi: "TH की आवाज़",
+    bodyHi: "TH की आवाज़ हिंदी में नहीं है। जीभ दाँतों के बीच हल्की सी आती है। 'थ' नहीं, कुछ और।",
+    examples: [
+      { english: "this", note: "भारी TH" },
+      { english: "think", note: "हल्की TH" },
     ],
   },
 ];
@@ -246,6 +210,8 @@ const screens = {
   complete: document.getElementById("screen-complete"),
   quiz: document.getElementById("screen-quiz"),
   quizResult: document.getElementById("screen-quiz-result"),
+  pronotes: document.getElementById("screen-pronotes"),
+  pronoteDetail: document.getElementById("screen-pronote-detail"),
 };
 
 function showScreen(name) {
@@ -348,7 +314,7 @@ function renderHome() {
       <div class="module-icon-badge">${mod.emoji}</div>
       <div class="module-info">
         <div class="module-title-hi">${mod.titleHi}</div>
-        <div class="module-title-en">${mod.titleEn}</div>
+        <div class="module-subtitle">${mod.subtitleHi}</div>
         <div class="module-progress">${
           done
             ? "पूरा हुआ ✓"
@@ -362,6 +328,11 @@ function renderHome() {
     card.addEventListener("click", () => startModule(mod.id, startIndex));
     grid.appendChild(card);
   });
+
+  const plannedEl = document.getElementById("plannedModulesList");
+  if (plannedEl) {
+    plannedEl.textContent = PLANNED_MODULES.map((m) => m.titleHi).join(" · ");
+  }
 }
 
 // =====================================================================
@@ -384,9 +355,21 @@ function renderCard() {
   const mod = state.currentModule;
   const card = mod.cards[state.currentIndex];
 
-  document.getElementById("cardEmoji").textContent = card.emoji;
+  const emojiEl = document.getElementById("cardEmoji");
+  emojiEl.textContent = card.emoji;
+  emojiEl.style.display = card.emoji ? "" : "none";
+
   document.getElementById("cardEnglish").textContent = card.english;
-  document.getElementById("cardHindiMeaning").textContent = card.hindiMeaning;
+  document.getElementById("cardHindiPron").textContent = card.translit ? `(${card.translit})` : "";
+  document.getElementById("cardHindiMeaning").textContent = card.meaning;
+
+  const introEl = document.getElementById("lessonIntro");
+  if (state.currentIndex === 0 && mod.introHi) {
+    introEl.textContent = mod.introHi;
+    introEl.style.display = "";
+  } else {
+    introEl.style.display = "none";
+  }
 
   document.getElementById("progressText").textContent = `${state.currentIndex + 1} / ${mod.cards.length}`;
   const pct = ((state.currentIndex + 1) / mod.cards.length) * 100;
@@ -402,7 +385,7 @@ function renderCard() {
 function speakCurrentCard() {
   const mod = state.currentModule;
   const card = mod.cards[state.currentIndex];
-  speak(card.speak);
+  speak(card.english);
 }
 
 // ---- voice selection ----
@@ -611,8 +594,10 @@ function renderQuizQuestion() {
   quizState.answered = false;
   const q = quizState.questions[quizState.index];
 
-  document.getElementById("quizEmoji").textContent = q.card.emoji;
-  document.getElementById("quizPrompt").textContent = q.card.hindiMeaning;
+  const quizEmojiEl = document.getElementById("quizEmoji");
+  quizEmojiEl.textContent = q.card.emoji;
+  quizEmojiEl.style.display = q.card.emoji ? "" : "none";
+  document.getElementById("quizPrompt").textContent = q.card.meaning;
   document.getElementById("quizProgressText").textContent =
     `${quizState.index + 1} / ${quizState.questions.length}`;
   document.getElementById("quizProgressFill").style.width =
@@ -643,7 +628,7 @@ function handleQuizAnswer(selected, btnEl) {
     btnEl.classList.add("correct");
     quizState.correctCount++;
     addXP(QUIZ_XP_PER_CORRECT);
-    speak(q.card.speak);
+    speak(q.card.english);
   } else {
     btnEl.classList.add("wrong");
     quizState.hearts--;
@@ -680,6 +665,76 @@ function endQuiz(completed) {
     text.textContent = `आपने ${quizState.correctCount} सही किए। फिर कोशिश करें — आप कर सकते हैं!`;
   }
   showScreen("quizResult");
+}
+
+// =====================================================================
+// PRONUNCIATION NOTES
+// =====================================================================
+
+function renderPronotesList() {
+  const grid = document.getElementById("pronotesList");
+  grid.innerHTML = "";
+
+  PRONUNCIATION_NOTES.forEach((note, i) => {
+    const key = COLOR_KEYS[i % COLOR_KEYS.length];
+    const card = document.createElement("button");
+    card.className = "module-card";
+    card.style.setProperty("--card-tint", `var(--${key}-tint)`);
+    card.style.setProperty("--card-shadow", `var(--${key})`);
+    card.innerHTML = `
+      <div class="module-icon-badge">${note.emoji}</div>
+      <div class="module-info">
+        <div class="module-title-hi">${note.titleHi}</div>
+      </div>
+    `;
+    card.addEventListener("click", () => renderPronoteDetail(note.id));
+    grid.appendChild(card);
+  });
+}
+
+function renderPronoteDetail(noteId) {
+  const noteIndex = PRONUNCIATION_NOTES.findIndex((n) => n.id === noteId);
+  const note = PRONUNCIATION_NOTES[noteIndex];
+  document.getElementById("pronoteTitle").textContent = note.titleHi;
+  document.getElementById("pronoteBody").textContent = note.bodyHi;
+
+  const key = COLOR_KEYS[noteIndex % COLOR_KEYS.length];
+  document.documentElement.style.setProperty("--lesson-color", `var(--${key})`);
+  document.documentElement.style.setProperty("--lesson-color-dark", `var(--${key}-dark)`);
+
+  const examplesEl = document.getElementById("pronoteExamples");
+  examplesEl.innerHTML = "";
+
+  if (note.examples) {
+    note.examples.forEach((ex) => {
+      const row = document.createElement("button");
+      row.className = "pronote-example";
+      row.innerHTML = `
+        <span class="pronote-example-word">${ex.english}${ex.translit ? ` (${ex.translit})` : ""}</span>
+        <span class="pronote-example-note">${ex.note}</span>
+        <span class="pronote-example-listen">🔊</span>
+      `;
+      row.addEventListener("click", () => speak(ex.english));
+      examplesEl.appendChild(row);
+    });
+  }
+
+  if (note.pairs) {
+    note.pairs.forEach((pair) => {
+      const row = document.createElement("div");
+      row.className = "pronote-pair";
+      pair.forEach((word) => {
+        const btn = document.createElement("button");
+        btn.className = "pronote-pair-word";
+        btn.textContent = `🔊 ${word}`;
+        btn.addEventListener("click", () => speak(word));
+        row.appendChild(btn);
+      });
+      examplesEl.appendChild(row);
+    });
+  }
+
+  showScreen("pronoteDetail");
 }
 
 // =====================================================================
@@ -743,6 +798,21 @@ document.getElementById("quizRetryBtn").addEventListener("click", () => {
 document.getElementById("quizResultHomeBtn").addEventListener("click", () => {
   renderHome();
   showScreen("home");
+});
+
+document.getElementById("pronotesBtn").addEventListener("click", () => {
+  renderPronotesList();
+  showScreen("pronotes");
+});
+
+document.getElementById("pronotesBack").addEventListener("click", () => {
+  renderHome();
+  showScreen("home");
+});
+
+document.getElementById("pronoteDetailBack").addEventListener("click", () => {
+  renderPronotesList();
+  showScreen("pronotes");
 });
 
 document.getElementById("fontUp").addEventListener("click", () => changeFontScale(0.1));

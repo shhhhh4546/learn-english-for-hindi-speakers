@@ -48,7 +48,13 @@
 
     <div class="module-grid" id="moduleGrid"></div>
 
+    <button id="pronotesBtn" class="pronotes-entry">
+      🗣️ <span>उच्चारण की बातें</span>
+      <span class="pronotes-entry-sub">Pronunciation Notes</span>
+    </button>
+
     <p class="footer-note">हर पाठ में शब्द सुनने के लिए 🔊 बटन दबाएँ।</p>
+    <p class="planned-note">आगे और भी पाठ जुड़ेंगे: <span id="plannedModulesList"></span></p>
   </section>
 
   <!-- ===== LESSON SCREEN (card viewer) ===== -->
@@ -62,9 +68,12 @@
       <div class="progress-bar-fill" id="progressFill"></div>
     </div>
 
+    <p class="lesson-intro" id="lessonIntro"></p>
+
     <div class="card" id="lessonCard">
       <div class="card-emoji" id="cardEmoji">🍎</div>
       <div class="card-english" id="cardEnglish">Apple</div>
+      <div class="card-hindi-pron" id="cardHindiPron"></div>
       <div class="card-hindi-meaning" id="cardHindiMeaning">सेब</div>
       <button id="listenBtn" class="listen-btn">🔊 सुनें</button>
     </div>
@@ -117,6 +126,30 @@
       <p id="quizResultText"></p>
       <button id="quizRetryBtn" class="nav-btn primary">फिर से खेलें</button>
       <button id="quizResultHomeBtn" class="text-btn">होम पर जाएँ</button>
+    </div>
+  </section>
+
+  <!-- ===== PRONUNCIATION NOTES: LIST ===== -->
+  <section id="screen-pronotes" class="screen">
+    <div class="lesson-header">
+      <button id="pronotesBack" class="text-btn">← होम</button>
+    </div>
+    <div class="welcome">
+      <h1>उच्चारण की बातें</h1>
+      <p class="subtitle">Pronunciation Notes — अंग्रेज़ी बोलने की छोटी-छोटी तरकीबें</p>
+    </div>
+    <div class="module-grid" id="pronotesList"></div>
+  </section>
+
+  <!-- ===== PRONUNCIATION NOTES: DETAIL ===== -->
+  <section id="screen-pronote-detail" class="screen">
+    <div class="lesson-header">
+      <button id="pronoteDetailBack" class="text-btn">← वापस</button>
+    </div>
+    <div class="card pronote-card">
+      <h2 id="pronoteTitle"></h2>
+      <p id="pronoteBody"></p>
+      <div id="pronoteExamples" class="pronote-examples"></div>
     </div>
   </section>
 
